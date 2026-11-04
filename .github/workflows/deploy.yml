@@ -303,11 +303,11 @@ jobs:
 
     env:
       APP_DISPLAY_NAME: ${{ vars.APP_DISPLAY_NAME }}
-      APP_ROOT: ${{ vars.APP_ROOT }}
-      APP_PORT: ${{ vars.APP_PORT }}
-      APP_BASE_PATH: ${{ vars.APP_BASE_PATH }}
+      APP_ROOT: ${{ secrets.APP_ROOT }}
+      APP_PORT: ${{ secrets.APP_PORT }}
+      APP_BASE_PATH: ${{ secrets.APP_BASE_PATH }}
       GIT_BRANCH: ${{ vars.GIT_BRANCH }}
-      PM2_APP_NAME: ${{ vars.PM2_APP_NAME }}
+      PM2_APP_NAME: ${{ secrets.PM2_APP_NAME }}
 
     steps:
       - name: Checkout repository
@@ -317,7 +317,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
+          aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Check application health
         uses: ./.github/actions/ssm-run
