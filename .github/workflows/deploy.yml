@@ -38,13 +38,13 @@ jobs:
 
     env:
       APP_DISPLAY_NAME: ${{ vars.APP_DISPLAY_NAME }}
-      APP_ROOT: ${{ vars.APP_ROOT }}
-      APP_PORT: ${{ vars.APP_PORT }}
-      APP_BASE_PATH: ${{ vars.APP_BASE_PATH }}
-      ASG_NAME: ${{ vars.ASG_NAME }}
-      AWS_REGION: ${{ vars.AWS_REGION }}
+      APP_ROOT: ${{ secrets.APP_ROOT }}
+      APP_PORT: ${{ secrets.APP_PORT }}
+      APP_BASE_PATH: ${{ secrets.APP_BASE_PATH }}
+      ASG_NAME: ${{ secrets.ASG_NAME }}
+      AWS_REGION: ${{ secrets.AWS_REGION }}
       GIT_BRANCH: ${{ vars.GIT_BRANCH }}
-      PM2_APP_NAME: ${{ vars.PM2_APP_NAME }}
+      PM2_APP_NAME: ${{ secrets.PM2_APP_NAME }}
       REPO_URL: ${{ vars.REPO_URL }}
 
     outputs:
