@@ -30,7 +30,13 @@ runs:
         echo "========================================"
         echo "${PHASE}"
         echo "========================================"
-        echo "Target instances: ${INSTANCE_IDS}"
+
+        # Mask EC2 instance IDs in GitHub Actions logs
+        for INSTANCE_ID in ${INSTANCE_IDS}; do
+          echo "::add-mask::${INSTANCE_ID}"
+        done
+
+        echo "Target instances: [masked]"
 
         SCRIPT_FILE="${RUNNER_TEMP}/phase.sh"
 
@@ -75,14 +81,17 @@ runs:
           --query 'Command.CommandId' \
           --output text)
 
-        echo "SSM Command ID: ${COMMAND_ID}"
+        # Mask SSM Command ID
+        echo "::add-mask::${COMMAND_ID}"
+
+        echo "SSM Command submitted successfully."
 
         FAILED=false
 
         for INSTANCE_ID in ${INSTANCE_IDS}; do
           echo ""
           echo "----------------------------------------"
-          echo "${PHASE} on ${INSTANCE_ID}"
+          echo "${PHASE} on target instance"
           echo "----------------------------------------"
 
           STATUS="Pending"
@@ -123,7 +132,7 @@ runs:
           fi
 
           if [[ "${STATUS}" != "Success" ]]; then
-            echo "::error::${PHASE} failed on ${INSTANCE_ID} (status: ${STATUS})"
+            echo "::error::${PHASE} failed on target instance (status: ${STATUS})"
             FAILED=true
           fi
         done
