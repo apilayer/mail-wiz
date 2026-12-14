@@ -2,14 +2,14 @@ import Image from "next/image";
 import { assetPath } from "../lib/assets";
 
 const SUITE = [
-  { name: "ipstack", href: "https://ipstack.com" },
-  { name: "mailboxlayer", href: "https://mailboxlayer.com" },
-  { name: "marketstack", href: "https://marketstack.com" },
-  { name: "positionstack", href: "https://positionstack.com" },
-  { name: "aviationstack", href: "https://aviationstack.com" },
-  { name: "mediastack", href: "https://mediastack.com" },
-  { name: "serpstack", href: "https://serpstack.com" },
-  { name: "scrapestack", href: "https://scrapestack.com" },
+  { name: "ipstack", href: "https://app.apilayer.com/signup/ipstack/free" },
+  { name: "mailboxlayer", href: "https://app.apilayer.com/signup/mailboxlayer/free" },
+  { name: "marketstack", href: "https://app.apilayer.com/signup/marketstack/free" },
+  { name: "positionstack", href: "https://app.apilayer.com/signup/positionstack/free" },
+  { name: "aviationstack", href: "https://app.apilayer.com/signup/aviationstack/free" },
+  { name: "mediastack", href: "https://app.apilayer.com/signup/mediastack/free" },
+  { name: "serpstack", href: "https://app.apilayer.com/signup/serpstack/free" },
+  { name: "scrapestack", href: "https://app.apilayer.com/signup/scrapestack/free" },
 ];
 
 /** Quieter cross-sell for the wider APILayer suite — deliberately neutral so it
@@ -163,9 +163,9 @@ export function Footer() {
           <LinkColumn
             title="mailboxlayer API"
             links={[
-              { label: "Get a free API key", href: "https://mailboxlayer.com/product", external: true },
+              { label: "Get a free API key", href: "https://app.apilayer.com/signup/mailboxlayer/free", external: true },
               { label: "API documentation", href: "https://mailboxlayer.com/documentation", external: true },
-              { label: "Pricing", href: "https://mailboxlayer.com/product", external: true },
+              { label: "Pricing", href: "https://app.apilayer.com/signup/mailboxlayer/free", external: true },
             ]}
           />
           <LinkColumn
@@ -173,7 +173,7 @@ export function Footer() {
             links={[
               { label: "APILayer", href: "https://apilayer.com/", external: true },
               { label: "All devtools", href: "https://apilayer.com/devtools/what-is-my-ip", external: true },
-              { label: "Support", href: "https://apilayer.com/contact", external: true },
+              { label: "Support", href: "https://apilayer.com/contact-us/", external: true },
             ]}
           />
         </div>
@@ -181,7 +181,7 @@ export function Footer() {
         <div className="label mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-5 text-[11px] text-fg-dim">
           <span>MailWiz © Mailboxlayer by APILayer</span>
           <a
-            href="https://mailboxlayer.com/"
+            href="https://app.apilayer.com/signup/mailboxlayer/free"
             target="_blank"
             rel="noreferrer noopener"
             className="transition hover:text-fg"

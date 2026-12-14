@@ -9,7 +9,7 @@ import { assetPath } from "../lib/assets";
 export function PromoBanner() {
   return (
     <a
-      href="https://mailboxlayer.com/product"
+      href="https://app.apilayer.com/signup/mailboxlayer/free"
       target="_blank"
       rel="noopener noreferrer"
       className="group relative block w-full select-none overflow-hidden rounded-lg border border-[#cc463c]/25 bg-bg-elev transition hover:border-[#cc463c]/60"

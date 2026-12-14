@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     "mx record lookup",
     "mailboxlayer",
   ],
-  alternates: { canonical: "/" },
+  alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
     url: SITE_URL,
