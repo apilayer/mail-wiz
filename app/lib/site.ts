@@ -14,7 +14,7 @@ export const SITE = {
   publicPath: BASE_PATH || DEFAULT_PATH,
   tagline: "Is this email address real?",
   description:
-    "Check whether an email address can actually receive mail. Syntax, MX records, a live SMTP check, catch-all, role and disposable detection and a deliverability score, for one address or a whole CSV. Free, no sign-up, powered by the Mailboxlayer API.",
+    "Check if an email address can receive mail: syntax, MX, live SMTP, catch-all, role and disposable checks, for one address or a CSV. Free, no sign-up.",
   locale: "en_US",
 } as const;
 
