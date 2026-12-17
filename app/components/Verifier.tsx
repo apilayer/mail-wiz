@@ -6,6 +6,7 @@ import { ResultsTable } from "./ResultsTable";
 import { PromoBanner } from "./PromoBanner";
 import type { VerifyResponse } from "@/app/lib/mailbox";
 import { BASE_PATH } from "@/app/lib/basePath";
+import { loggedFetch } from "@/app/lib/logger";
 
 export function Verifier() {
   const [result, setResult] = useState<VerifyResponse | null>(null);
@@ -16,7 +17,7 @@ export function Verifier() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`${BASE_PATH}/api/verify`, {
+      const res = await loggedFetch("client:POST /api/verify", `${BASE_PATH}/api/verify`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ emails }),

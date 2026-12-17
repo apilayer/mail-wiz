@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { loggedFetch, withApiLogging } from "@/app/lib/logger";
 import {
   MAX_BATCH,
   dedupe,
@@ -43,7 +44,7 @@ async function checkOne(email: string, key: string): Promise<VerifyRow> {
     const started = Date.now();
     let upstream: Response;
     try {
-      upstream = await fetch(endpoint, { cache: "no-store" });
+      upstream = await loggedFetch("upstream:mailboxlayer-check", endpoint, { cache: "no-store" });
     } catch (e) {
       return {
         email,
@@ -102,7 +103,7 @@ async function runPool(emails: string[], key: string): Promise<VerifyRow[]> {
   return rows;
 }
 
-export async function POST(request: NextRequest) {
+export const POST = withApiLogging("POST /api/verify", async (request: NextRequest) => {
   const key = process.env.MAILBOXLAYER_ACCESS_KEY;
   if (!key) {
     return Response.json(
@@ -144,4 +145,4 @@ export async function POST(request: NextRequest) {
   };
 
   return Response.json(result);
-}
+});
